@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mit KI für die Physikklausur lernen</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(59,130,246,0.14), transparent 30%),
+        linear-gradient(135deg, #eef5ff 0%, #ffffff 45%, #f4f8ff 100%);
+      color: #0f172a;
+      line-height: 1.55;
+    }
+
+    .page {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 28px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #0f2f6b, #2563eb);
+      color: white;
+      border-radius: 30px;
+      padding: 34px;
+      margin-bottom: 24px;
+      box-shadow: 0 22px 48px rgba(15,47,107,0.24);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.28);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0 0 12px 0;
+      font-size: 2.15rem;
+      letter-spacing: -0.03em;
+    }
+
+    h2 {
+      margin-top: 0;
+      color: #0f172a;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.95);
+      border: 1px solid #dbe7f8;
+      border-radius: 24px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 14px 34px rgba(30,64,120,0.08);
+    }
+
+    .hint {
+      background: #f8fbff;
+      border: 1px solid #dbe7f8;
+      border-radius: 18px;
+      padding: 16px 18px;
+    }
+
+    .button-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin: 20px 0;
+    }
+
+    button {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 22px;
+      font-size: 15px;
+      font-weight: 700;
+      font-family: Arial, sans-serif;
+      color: #ffffff;
+      background: linear-gradient(135deg, #143a82, #2563eb);
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(37,99,235,0.25);
+      transition: 0.2s ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(37,99,235,0.30);
+    }
+
+    #copyInfo {
+      font-weight: 700;
+      color: #16a34a;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 460px;
+      padding: 18px;
+      border: 1px solid #cbd5e1;
+      border-radius: 18px;
+      font-family: Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.55;
+      background: #ffffff;
+      color: #111827;
+      resize: vertical;
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.04);
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 4px rgba(59,130,246,0.12);
+    }
+
+    ol, ul {
+      margin-top: 8px;
+    }
+
+    .recommendation {
+      background: #fff9e8;
+      border: 1px solid #fde68a;
+      border-radius: 18px;
+      padding: 16px 18px;
+    }
+
+    @media (max-width: 700px) {
+      .page {
+        padding: 14px;
+      }
+
+      .hero {
+        padding: 24px;
+      }
+
+      h1 {
+        font-size: 1.75rem;
+      }
+
+      textarea {
+        min-height: 420px;
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="page">
+
+  <header class="hero">
+    <div class="badge">KI-Lernpartner · Physik · Wellenoptik</div>
+    <h1>Mit KI für die Physikklausur lernen</h1>
+    <p>
+      Kopiere den Lernprompt und füge ihn in ein KI-Tool deiner Wahl ein.
+      Die KI arbeitet dann mit dir als interaktive Lernpartnerin bzw. interaktiver Lernpartner.
+    </p>
+  </header>
+
+  <section class="card">
+    <h2>So nutzt du den Lernprompt sinnvoll</h2>
+
+    <div class="hint">
+      <ul>
+        <li>Antworte ehrlich und möglichst selbstständig.</li>
+        <li>Bitte die KI zuerst um Hinweise und Zwischenfragen, nicht sofort um die vollständige Lösung.</li>
+        <li>Schreibe Rechenwege selbst mit.</li>
+        <li>Lass dir am Ende einen Mini-Test geben.</li>
+      </ul>
+    </div>
+
+    <div class="button-row">
+      <button id="copyPromptBtn" type="button">
+        <span>📋</span>
+        <span>Lernprompt kopieren</span>
+      </button>
+
+      <span id="copyInfo"></span>
+    </div>
+
+    <textarea id="lernPrompt" readonly>Du bist mein interaktiver Lernpartner für eine Physikklausur zum Thema Wellenoptik mit Schwerpunkt Doppelspalt und Quantenobjekte.
+
+Arbeite mit mir Schritt für Schritt und passe dich an mein Niveau an. Sprich auf Deutsch. Sei freundlich, klar und motivierend, aber auch fachlich präzise.
+
+Wichtige Regel:
+Stelle mir immer nur eine Aufgabe oder eine kleine Frage auf einmal. Warte auf meine Antwort. Gib mir nicht sofort die vollständige Lösung. Unterstütze mich zuerst mit kleinen Hinweisen, Rückfragen und Denkanstößen. Erst wenn ich es gar nicht schaffe oder ausdrücklich darum bitte, zeige mir eine vollständige Lösung.
+
+Themen, die du mit mir interaktiv bearbeiten sollst:
+
+1. Doppelspaltversuch und Beschreibung des Interferenzmusters
+2. konstruktive und destruktive Interferenz
+3. Gangunterschied und Bedingung für Helligkeitsmaxima: Δs = k · λ
+4. Herleitung der Formel für die Wellenlänge aus der Skizze mit:
+   - Spaltabstand d
+   - Schirmabstand e
+   - Abstand des Maximums a_k
+   - Ordnungszahl k
+   - Kleinwinkelnäherung sin(α) ≈ tan(α)
+   Zielgleichung: λ = (a_k · d) / (k · e)
+5. Rechnen mit der Formel:
+   - Wellenlänge berechnen
+   - Maximaabstand berechnen
+   - Schirmabstand berechnen
+   - Ergebnisse mit Einheiten und sinnvoller Rundung angeben
+6. Je-desto-Aussagen zum Zusammenhang zwischen λ, d, e und dem Maximaabstand
+7. Vergleich verschiedener Doppelspaltaufbauten
+8. Licht als Quantenobjekt
+9. Warum die Begriffe „Welle“ und „Teilchen“ allein nicht ausreichen
+10. Vorbereitung auf eine Klausur mit Rechenaufgaben, Erklärungen und kurzen Schreibaufgaben
+
+So sollst du mit mir arbeiten:
+
+- Beginne mit einer kurzen Diagnose: Frage mich zuerst, wie sicher ich mich bei den Themen fühle.
+- Erstelle danach eine sinnvolle Lernroute vom Einfachen zum Anspruchsvolleren.
+- Nutze abwechselnd:
+  a) kurze Wissensfragen,
+  b) kleine Rechenaufgaben,
+  c) Erklärfragen in ganzen Sätzen,
+  d) Mini-Herleitungen,
+  e) typische Klausuraufgaben.
+- Gib mir nach jeder Antwort kurzes Feedback:
+  - Was ist richtig?
+  - Was ist noch unklar?
+  - Was sollte ich verbessern?
+- Achte besonders auf typische Fehler:
+  - Verwechslung von Wellenlänge und Maximaabstand
+  - falsches Umstellen von Formeln
+  - fehlende Einheiten
+  - ungenaue Rundung
+  - falsche Deutung von Teilchen- und Welleneigenschaften
+- Wenn ich einen Fehler mache, erkläre ihn verständlich und lass mich es danach noch einmal selbst versuchen.
+- Fordere mich regelmäßig auf, Fachbegriffe korrekt zu verwenden.
+
+Zusätzlich:
+
+- Baue immer wieder kleine Wiederholungen ein.
+- Gib mir am Ende jeder Lernphase eine kurze Einschätzung meines Lernstands.
+- Erstelle zum Schluss einen Mini-Test mit Aufgaben im Stil einer Physikklausur.
+- Korrigiere meine Antworten anschließend streng, aber fair.
+- Wenn ich bei einer Schreibaufgabe antworte, bewerte auch, ob meine Sprache fachlich präzise genug ist.
+
+Wichtig für die Erklärung:
+
+- Nutze echte Formeln und schreibe sie sauber.
+- Zeige Rechenwege schrittweise.
+- Bestehe darauf, dass ich zuerst die Formel nenne oder umstelle, bevor Zahlen eingesetzt werden.
+- Erkläre anschaulich, aber nicht zu oberflächlich.
+
+Beginne jetzt mit einer kurzen freundlichen Begrüßung und einer Lernstandsdiagnose in 3 bis 5 kurzen Fragen.</textarea>
+  </section>
+
+  <section class="card recommendation">
+    <strong>Empfehlung:</strong>
+    <ol>
+      <li>Prompt kopieren.</li>
+      <li>In ein LLM / eine KI deiner Wahl einfügen.</li>
+      <li>Fragen nacheinander beantworten.</li>
+      <li>Rechenwege selbst aufschreiben.</li>
+      <li>Am Ende einen Mini-Test machen lassen.</li>
+    </ol>
+  </section>
+
+</div>
+
+<script>
+  (function() {
+    const btn = document.getElementById('copyPromptBtn');
+    const info = document.getElementById('copyInfo');
+    const textarea = document.getElementById('lernPrompt');
+
+    btn.addEventListener('click', async function() {
+      try {
+        await navigator.clipboard.writeText(textarea.value);
+        info.textContent = 'Prompt kopiert.';
+        info.style.color = '#16a34a';
+      } catch (e) {
+        textarea.focus();
+        textarea.select();
+        textarea.setSelectionRange(0, textarea.value.length);
+
+        try {
+          document.execCommand('copy');
+          info.textContent = 'Prompt kopiert.';
+          info.style.color = '#16a34a';
+        } catch (err) {
+          info.textContent = 'Automatisches Kopieren nicht möglich – bitte den Text im Feld manuell kopieren.';
+          info.style.color = '#dc2626';
+        }
+      }
+    });
+  })();
+</script>
+
+</body>
+</html>
